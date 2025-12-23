@@ -5,6 +5,7 @@ from .simple_datasets import simple_datasets
 from .analytics import get_analytics
 from .ai_explanations import explain_training_results, generate_equipment_insights
 from .data_cleaning import clean_dataset, perform_eda, get_cleaned_datasets, delete_dataset, get_dataset_details
+from .report_views import get_cleaned_datasets as get_report_datasets, generate_dataset_report
 from .chatbot_ai import chat_with_ai
 from django.http import JsonResponse
 
@@ -42,4 +43,8 @@ urlpatterns = [
     
     # AI Chatbot endpoint
     path('chat/', chat_with_ai, name='chat_with_ai'),
+    
+    # Report endpoints
+    path('report-datasets/', get_report_datasets, name='get_report_datasets'),
+    path('generate-report/', generate_dataset_report, name='generate_dataset_report'),
 ]

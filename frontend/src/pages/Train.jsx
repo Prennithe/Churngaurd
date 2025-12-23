@@ -180,15 +180,15 @@ const Train = () => {
     const q = question.toLowerCase()
     
     if (q.includes('best model') || q.includes('top model')) {
-      return results ? `The best performing model is **${results.best_model}** with ${(results.models[0].accuracy * 100).toFixed(1)}% accuracy and ${(results.models[0].f1_score * 100).toFixed(1)}% F1 score. This model shows excellent performance for churn prediction.` : 'Please train models first to see the best performing model.'
+      return results ? `The best performing model is **${results.best_model}** with ${results.models[0].accuracy.toFixed(1)}% accuracy and ${results.models[0].f1_score.toFixed(1)}% F1 score. This model shows excellent performance for churn prediction.` : 'Please train models first to see the best performing model.'
     }
     
     if (q.includes('accuracy') || q.includes('performance')) {
-      return results ? `Here are the model accuracies:\n\n${results.models.map(m => `• **${m.name}**: ${(m.accuracy * 100).toFixed(1)}%`).join('\n')}\n\nXGBoost leads with the highest accuracy!` : 'Train your models first to see accuracy metrics.'
+      return results ? `Here are the model accuracies:\n\n${results.models.map(m => `• **${m.name}**: ${m.accuracy.toFixed(1)}%`).join('\n')}\n\nXGBoost leads with the highest accuracy!` : 'Train your models first to see accuracy metrics.'
     }
     
     if (q.includes('feature') || q.includes('important')) {
-      return results?.feature_importance ? `The most important features for churn prediction are:\n\n${results.feature_importance.map((f, i) => `${i + 1}. **${f.feature}**: ${(f.importance * 100).toFixed(1)}% importance`).join('\n')}\n\nContract type and tenure are the strongest predictors!` : 'Feature importance will be available after model training.'
+      return results?.feature_importance ? `The most important features for churn prediction are:\n\n${results.feature_importance.map((f, i) => `${i + 1}. **${f.feature}**: ${f.importance.toFixed(1)}% importance`).join('\n')}\n\nContract type and tenure are the strongest predictors!` : 'Feature importance will be available after model training.'
     }
     
     if (q.includes('dataset') || q.includes('data')) {
@@ -357,7 +357,7 @@ const Train = () => {
               </div>
               <div className="ml-auto text-right">
                 <div className="text-3xl font-bold text-green-600">
-                  {(trainingResults.models[0].accuracy * 100).toFixed(1)}%
+                  {trainingResults.models[0].accuracy.toFixed(1)}%
                 </div>
                 <div className="text-sm text-gray-500">Accuracy</div>
               </div>
@@ -380,7 +380,7 @@ const Train = () => {
                 <YAxis 
                   label={{ value: 'Performance Score', angle: -90, position: 'insideLeft' }}
                 />
-                <Tooltip formatter={(value) => [`${(value * 100).toFixed(1)}%`, 'Score']} />
+                <Tooltip formatter={(value) => [`${value.toFixed(1)}%`, 'Score']} />
                 <Bar dataKey="accuracy" fill="#3b82f6" name="Accuracy" />
                 <Bar dataKey="f1_score" fill="#10b981" name="F1 Score" />
                 <Bar dataKey="auc_score" fill="#f59e0b" name="AUC Score" />
@@ -414,13 +414,13 @@ const Train = () => {
                         </div>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                        {(model.accuracy * 100).toFixed(1)}%
+                        {model.accuracy.toFixed(1)}%
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                        {(model.f1_score * 100).toFixed(1)}%
+                        {model.f1_score.toFixed(1)}%
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                        {(model.auc_score * 100).toFixed(1)}%
+                        {model.auc_score.toFixed(1)}%
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
@@ -441,19 +441,13 @@ const Train = () => {
             <h3 className="text-lg font-semibold text-gray-800 mb-3">Top Feature Importance</h3>
             <div className="space-y-2">
               {trainingResults.feature_importance.map((feature, index) => (
-                <div key={feature.feature} className="flex items-center justify-between bg-gray-50 p-3 rounded">
-                  <span className="text-sm font-medium text-gray-700">{feature.feature}</span>
-                  <div className="flex items-center space-x-2">
-                    <div className="w-32 bg-gray-200 rounded-full h-2">
-                      <div 
-                        className="bg-blue-600 h-2 rounded-full"
-                        style={{ width: `${feature.importance * 100}%` }}
-                      ></div>
-                    </div>
-                    <span className="text-sm text-gray-600 w-12 text-right">
-                      {(feature.importance * 100).toFixed(1)}%
-                    </span>
-                  </div>
+                <div key={feature.feature} className="flex justify-between items-center bg-gray-50 p-3 rounded">
+                  <span className="text-sm font-medium text-gray-700 break-words">
+                    {feature.feature}
+                  </span>
+                  <span className="text-sm text-gray-600 font-semibold ml-4">
+                    {feature.importance.toFixed(1)}%
+                  </span>
                 </div>
               ))}
             </div>

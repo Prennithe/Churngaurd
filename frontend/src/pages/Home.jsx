@@ -19,7 +19,7 @@ const Home = () => {
       title: "Smart Data Upload",
       description: "Drag & drop any dataset - AI automatically analyzes and prepares data",
       color: "bg-green-500",
-      link: "/upload"
+      link: "/data-cleaning"
     },
     {
       icon: BarChart3,
@@ -74,7 +74,7 @@ const Home = () => {
           
           <div className="flex flex-wrap justify-center gap-4">
             <Link 
-              to="/upload" 
+              to="/data-cleaning" 
               className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-medium transition-colors flex items-center space-x-2"
             >
               <Upload className="w-5 h-5" />
